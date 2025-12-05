@@ -1,0 +1,18 @@
+<main class="p-4">
+  <h1>CRUD Angular + NodeJs</h1>
+
+  <div class="health-status">
+    @if (health()?.status === 'ok') {
+      <p class="api-status ok">
+        ✓ API: {{ health()?.message }}
+      </p>
+    } @else {
+      <p class="api-status error">
+        ✗ API no disponible
+      </p>
+    }
+    <button (click)="checkHealth()" class="btn-check">Comprobar API</button>
+  </div>
+
+  <app-products></app-products>
+</main>

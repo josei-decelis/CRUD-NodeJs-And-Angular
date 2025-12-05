@@ -1,0 +1,44 @@
+<div class="products-container">
+  <div class="products-list">
+    <button (click)="loadProducts()" class="btn-load">Traer productos de la API</button>
+    @if (products().length > 0) {
+      <h2>Productos</h2>
+      <table border="1" cellpadding="5">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Precio</th>
+            <th>Stock</th>
+            <th>Creado en</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (product of products(); track product.id) {
+            <tr>
+              <td>{{ product.id }}</td>
+              <td>{{ product.nombre }}</td>
+              <td>{{ product.precio }}</td>
+              <td>{{ product.stock }}</td>
+              <td>{{ product.creadoEn | date:'short':'':'es-ES' }}</td>
+              <td>
+                <button (click)="onEditProduct(product)" class="btn-edit" title="Editar">✏️</button>
+                <button (click)="onDeleteProduct(product.id)" class="btn-delete" title="Eliminar">🗑️</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    } @else {
+      <p>No hay productos o aún no se han cargado.</p>
+    }
+  </div>
+  <div class="products-form">
+    <app-product-form 
+      [editingProductData]="editingProduct()" 
+      (productAdded)="onProductAdded()" 
+      (productUpdated)="onProductUpdated()">
+    </app-product-form>
+  </div>
+</div>
